@@ -1,0 +1,4 @@
+import { describe, expect, it, beforeEach } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
+import { useProjectStore } from '../../src/stores/projectStore'
+describe('project store', () => { beforeEach(() => { localStorage.clear(); setActivePinia(createPinia()) }); it('creates a project and enforces three WBS levels', async () => { const store = useProjectStore(); const project = await store.createProject('施工项目'); store.setCurrentProject(project.id); await store.addTask(0, { text: '一级' }); const first = store.currentProject!.tasks[0]; await store.addTask(first.id, { text: '二级' }); const second = store.currentProject!.tasks[1]; await store.addTask(second.id, { text: '三级' }); const third = store.currentProject!.tasks[2]; await expect(store.addTask(third.id)).rejects.toThrow('最多支持三级 WBS'); expect(store.currentProject!.tasks).toHaveLength(3) }) })
