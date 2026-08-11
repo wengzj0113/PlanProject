@@ -1,0 +1,9 @@
+{
+  "name": "construction-gantt-h5",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {"dev":"vite","build":"vue-tsc -b && vite build","test":"vitest run","test:watch":"vitest","lint":"eslint .","format":"prettier --write ."},
+  "dependencies": {"@vitejs/plugin-vue":"latest","ant-design-vue":"latest","axios":"latest","dhtmlx-gantt":"latest","html2canvas":"latest","pinia":"latest","vue":"latest","vue-router":"latest"},
+  "devDependencies": {"@vue/test-utils":"latest","eslint":"latest","eslint-plugin-vue":"latest","jsdom":"latest","prettier":"latest","typescript":"latest","typescript-eslint":"latest","vite":"latest","vitest":"latest","vue-tsc":"latest"}
+}

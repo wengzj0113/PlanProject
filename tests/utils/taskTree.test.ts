@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest'
+import { aggregateParentFields, getLevel, getDescendantIds } from '../../src/utils/taskTree'
+const tasks = [{ id: '1', text: '一', parent: 0 as const, start_date: '2026-08-01', end_date: '2026-08-10', progress: 0, responsible: '' }, { id: '2', text: '二', parent: '1', start_date: '2026-08-02', end_date: '2026-08-08', progress: 50, responsible: '' }, { id: '3', text: '三', parent: '2', start_date: '2026-08-03', end_date: '2026-08-05', progress: 100, responsible: '' }]
+describe('task tree', () => { it('calculates levels and descendants', () => { expect(getLevel(tasks[2], tasks)).toBe(3); expect(getDescendantIds(tasks, '1')).toEqual(['2', '3']) }); it('aggregates parent dates and progress', () => { const result = aggregateParentFields(tasks); expect(result[0].start_date).toBe('2026-08-03'); expect(result[0].progress).toBe(100) }) })

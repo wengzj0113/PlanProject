@@ -1,0 +1,3 @@
+import { describe, expect, it } from 'vitest'
+import { calculateProjectStats } from '../../src/utils/taskStats'
+describe('task stats', () => { it('counts leaf task statuses and delayed tasks', () => { const tasks = [{ id: 'a', text: 'A', parent: 0 as const, start_date: '2026-08-01', end_date: '2026-08-02', progress: 100, responsible: '' }, { id: 'b', text: 'B', parent: 0 as const, start_date: '2026-08-01', end_date: '2026-08-02', progress: 20, responsible: '' }]; const stats = calculateProjectStats(tasks, '2026-08-03'); expect(stats.totalTasks).toBe(2); expect(stats.completed).toBe(1); expect(stats.delayed).toBe(1); expect(stats.overallProgress).toBe(60) }) })
