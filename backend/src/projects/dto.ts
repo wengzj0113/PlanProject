@@ -1,0 +1,3 @@
+import { IsInt, IsNotEmpty, IsOptional, IsString, Matches, Max, Min } from 'class-validator'
+export class SaveTaskDto { @IsOptional() @IsString() id?: string; @IsOptional() @IsString() parentId?: string | null; @IsString() @IsNotEmpty() text!: string; @IsString() @Matches(/^\d{4}-\d{2}-\d{2}$/) start_date!: string; @IsString() @Matches(/^\d{4}-\d{2}-\d{2}$/) end_date!: string; @IsInt() @Min(0) @Max(100) progress!: number; @IsOptional() @IsString() responsible?: string; @IsOptional() @IsString() predecessor?: string; @IsOptional() @IsString() notes?: string; @IsInt() sortOrder!: number }
+export class SaveProjectDto { @IsString() @IsNotEmpty() name!: string; @IsOptional() @IsString() description?: string; @IsInt() version!: number; tasks!: SaveTaskDto[] }

@@ -3,3 +3,4 @@ dist/
 *.tsbuildinfo
 *.vue.js
 *.vue.d.ts
+frontend.log

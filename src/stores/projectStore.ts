@@ -3,8 +3,9 @@ import type { GanttTask, Project } from '../types/project'
 import { aggregateParentFields, getChildren, getDescendantIds, getLevel } from '../utils/taskTree'
 import { isValidDateRange } from '../utils/date'
 import { validatePredecessor } from '../utils/dependency'
+import { ApiProjectRepository } from '../services/apiProjectRepository'
 import { LocalStorageProjectRepository } from '../services/storageRepository'
-const repo = new LocalStorageProjectRepository()
+const repo = import.meta.env.VITE_DATA_MODE === 'api' ? new ApiProjectRepository() : new LocalStorageProjectRepository()
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 const createId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 export const useProjectStore = defineStore('projects', {

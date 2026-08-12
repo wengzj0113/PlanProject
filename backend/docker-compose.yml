@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: construction_gantt
+      MYSQL_USER: gantt
+      MYSQL_PASSWORD: gantt_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports: ["3306:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: mysql://gantt:gantt_password@mysql:3306/construction_gantt
+      JWT_SECRET: change-this-secret
+      FRONTEND_ORIGIN: http://127.0.0.1:5173
+    ports: ["3000:3000"]
+    depends_on: [mysql]
+volumes:
+  mysql_data:
