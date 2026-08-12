@@ -1,7 +1,7 @@
 import vue from 'eslint-plugin-vue'
 import tseslint from 'typescript-eslint'
 export default [
-  { ignores: ['dist/**', 'node_modules/**', '**/*.vue.js', '**/*.vue.d.ts'] },
+  { ignores: ['dist/**', 'backend/dist/**', 'node_modules/**', '**/*.vue.js', '**/*.vue.d.ts'] },
   ...tseslint.configs.recommended,
   ...vue.configs['flat/recommended'],
   { files: ['**/*.ts'], languageOptions: { parser: tseslint.parser } },

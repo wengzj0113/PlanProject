@@ -8,4 +8,4 @@ FROM node:22-alpine
 WORKDIR /app
 COPY --from=build /app ./
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/main.js"]
+CMD ["sh", "-c", "npx prisma db push --accept-data-loss && node dist/main.js"]

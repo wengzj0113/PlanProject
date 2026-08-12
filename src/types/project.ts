@@ -14,6 +14,6 @@ export interface GanttTask {
   open?: boolean
 }
 
-export interface Project { id: string; name: string; createdAt: string; updatedAt: string; tasks: GanttTask[] }
+export interface Project { id: string; name: string; createdAt: string; updatedAt: string; tasks: GanttTask[]; version?: number }
 export interface ProjectTemplate { name: string; description: string; tasks: GanttTask[] }
 export interface ProjectStats { totalDuration: number; totalTasks: number; completed: number; inProgress: number; delayed: number; notStarted: number; completionRate: number; overallProgress: number }
