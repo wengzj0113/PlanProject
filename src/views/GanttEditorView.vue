@@ -27,12 +27,12 @@ const exportPng = async () => { if (!ganttElement.value) return; try { await exp
         <div class="task-row muted task-header"><span>任务号</span><span>任务名称</span><span>负责人</span><span>计划日期</span><span>操作</span></div>
         <div v-for="task in tasks" :key="task.id" class="task-row" :class="`level-${getLevel(task, tasks)}`" @click="select(task.id)">
           <span class="task-number">{{ getTaskNumber(task, tasks) }}</span><span class="task-name">{{ task.text }}</span><span>{{ task.responsible || '-' }}</span><span>{{ task.start_date }}<br>{{ task.end_date }}</span>
-          <a-space :size="2" @click.stop><a-tooltip title="新增同级任务"><a-button type="text" size="small" @click="createTask(task.parent)">＋同级</a-button></a-tooltip><a-tooltip title="新增子任务"><a-button type="text" size="small" @click="createTask(task.id)" :disabled="getLevel(task, tasks) === 3">＋子级</a-button></a-tooltip></a-space>
+          <a-space :size="2" @click.stop><a-tooltip title="新增同级任务"><a-button type="text" size="small" @click="createTask(task.parent)">＋同级</a-button></a-tooltip><a-tooltip title="新增子任务"><a-button type="text" size="small" :disabled="getLevel(task, tasks) === 3" @click="createTask(task.id)">＋子级</a-button></a-tooltip></a-space>
         </div>
       </aside>
       <section class="gantt-panel"><GanttBoard :tasks="tasks" @task-update="save" /></section>
     </div>
-    <a-drawer v-model:open="editorOpen" title="编辑任务" placement="right" :width="380"><TaskEditor :task="tasks.find(t => t.id === selected)" :tasks="tasks" @save="save" @close="editorOpen = false" /><a-divider /><a-space><a-button @click="createTask(tasks.find(t => t.id === selected)?.id ?? 0)" :disabled="!selected || getLevel(tasks.find(t => t.id === selected)!, tasks) === 3">新增子任务</a-button><a-button danger @click="remove()">删除任务</a-button></a-space></a-drawer>
+    <a-drawer v-model:open="editorOpen" title="编辑任务" placement="right" :width="380"><TaskEditor :task="tasks.find(t => t.id === selected)" :tasks="tasks" @save="save" @close="editorOpen = false" /><a-divider /><a-space><a-button :disabled="!selected || getLevel(tasks.find(t => t.id === selected)!, tasks) === 3" @click="createTask(tasks.find(t => t.id === selected)?.id ?? 0)">新增子任务</a-button><a-button danger @click="remove()">删除任务</a-button></a-space></a-drawer>
   </div>
   <a-result v-else status="404" title="项目不存在"><a-button type="primary" @click="router.push('/projects')">返回项目列表</a-button></a-result>
 </template>
