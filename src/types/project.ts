@@ -1,4 +1,4 @@
-export type TaskLevel = 1 | 2 | 3
+export type TaskLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 export type TaskStatus = 'completed' | 'in-progress' | 'not-started' | 'delayed'
 
 export interface GanttTask {

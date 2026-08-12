@@ -3,7 +3,7 @@ import { diffDays } from './date'
 
 export function getChildren(tasks: GanttTask[], parent: string | 0) { return tasks.filter((task) => task.parent === parent) }
 export function getDescendantIds(tasks: GanttTask[], id: string): string[] { const children = getChildren(tasks, id); return children.flatMap((task) => [task.id, ...getDescendantIds(tasks, task.id)]) }
-export function getLevel(task: GanttTask, tasks: GanttTask[]): 1 | 2 | 3 { let level = 1; let parent = task.parent; while (parent !== 0) { level++; parent = tasks.find((t) => t.id === parent)?.parent ?? 0 } return Math.min(level, 3) as 1 | 2 | 3 }
+export function getLevel(task: GanttTask, tasks: GanttTask[]): number { let level = 1; let parent = task.parent; while (parent !== 0) { level++; parent = tasks.find((t) => t.id === parent)?.parent ?? 0 } return level }
 export function flattenTaskTree(tasks: GanttTask[]) { const result: GanttTask[] = []; const walk = (parent: string | 0) => { for (const task of getChildren(tasks, parent)) { result.push(task); walk(task.id) } }; walk(0); return result }
 export function aggregateParentFields(tasks: GanttTask[]): GanttTask[] {
   const result = tasks.map((task) => ({ ...task }))
