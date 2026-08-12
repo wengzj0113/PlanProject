@@ -4,3 +4,5 @@ dist/
 *.vue.js
 *.vue.d.ts
 frontend.log
+backend/.env
+backend-runtime*.log
