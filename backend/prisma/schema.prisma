@@ -12,22 +12,26 @@ model User {
   username     String    @unique @db.VarChar(64)
   passwordHash String    @db.VarChar(255)
   nickname     String?   @db.VarChar(100)
+  role         String    @default("EMPLOYEE") @db.VarChar(20)
   status       Int       @default(1)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
-  projects     Project[]
+  projects     Project[] @relation("ProjectOwner")
+  updatedProjects Project[] @relation("ProjectUpdater")
 }
 
 model Project {
   id          BigInt   @id @default(autoincrement())
   ownerId     BigInt
+  updatedById BigInt?
   name        String   @db.VarChar(200)
   description String?  @db.VarChar(500)
   version     Int      @default(0)
   deleted     Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  owner       User     @relation(fields: [ownerId], references: [id])
+  owner       User     @relation("ProjectOwner", fields: [ownerId], references: [id])
+  updatedBy   User?    @relation("ProjectUpdater", fields: [updatedById], references: [id])
   tasks       Task[]
 
   @@index([ownerId, deleted])
